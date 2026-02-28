@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🤍</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(180deg, #fdf8fb, #fceef4);
+    font-family: 'Inter', sans-serif;
+    overflow: hidden;
+    padding: 20px;
+}
+
+.card {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(14px);
+    padding: 40px 30px;
+    border-radius: 28px;
+    text-align: center;
+    max-width: 420px;
+    width: 100%;
+    box-shadow: 0 10px 35px rgba(0,0,0,0.05);
+    animation: fadeIn 1.8s ease;
+}
+
+p {
+    font-weight: 300;
+    font-size: 15px;
+    color: #7e6f76;
+    line-height: 1.8;
+    margin: 0;
+}
+
+.signature {
+    margin-top: 28px;
+    font-size: 14px;
+    color: #8c6f78;
+    font-weight: 400;
+}
+
+button {
+    margin-top: 25px;
+    padding: 10px 22px;
+    border-radius: 30px;
+    border: 1px solid #e8cfd8;
+    background: transparent;
+    color: #8c6f78;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    background: #f8e3ea;
+    transform: scale(1.05);
+}
+
+#message {
+    display: none;
+    margin-top: 18px;
+    animation: fadeIn 1.2s ease;
+}
+
+.popup {
+    position: fixed;
+    background: white;
+    padding: 22px 32px;
+    border-radius: 22px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+    text-align: center;
+    display: none;
+    animation: pop 0.4s ease forwards;
+}
+
+.popup h2 {
+    font-weight: 400;
+    font-size: 18px;
+    color: #8c6f78;
+    margin: 0;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pop {
+    from { transform: scale(0.85); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.heart {
+    position: absolute;
+    font-size: 12px;
+    color: #f2cbd6;
+    animation: float 12s linear infinite;
+    opacity: 0.5;
+}
+
+@keyframes float {
+    from { transform: translateY(100vh); }
+    to { transform: translateY(-10vh); }
+}
+
+@media (max-width: 480px) {
+    .card { padding: 30px 20px; }
+    p { font-size: 14px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <p>
+        thank you for being kind, patient, and gentle with me.<br><br>
+        talking to you feels light and safe.<br>
+        this past month has been quietly special.<br><br>
+        i appreciate you more than i say,<br>
+        and i’m really happy it’s you.
+    </p>
+
+    <button onclick="showMessage()">a little more</button>
+
+    <div id="message">
+        you make my days softer.<br>
+        i didn’t expect this, but i’m grateful it’s happening.
+    </div>
+
+    <div class="signature">
+        — love, Anj 🤍
+    </div>
+</div>
+
+<div class="popup" id="popup">
+    <h2>i like you 🤍</h2>
+</div>
+
+<script>
+function showMessage() {
+    document.getElementById("message").style.display = "block";
+    setTimeout(showPopup, 1800);
+}
+
+function showPopup() {
+    document.getElementById("popup").style.display = "block";
+    setTimeout(() => {
+        document.getElementById("popup").style.display = "none";
+    }, 2800);
+}
+
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "♡";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (Math.random() * 5 + 9) + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 12000);
+}
+
+setInterval(createHeart, 2500);
+</script>
+
+</body>
+</html>
